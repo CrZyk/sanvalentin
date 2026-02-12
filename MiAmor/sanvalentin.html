@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi San Valentín 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI', sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg, #1a002b, #3a005f, #ff4d88, #ff99cc);
+    background-size:400% 400%;
+    animation: fondo 12s ease infinite;
+}
+
+@keyframes fondo{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Tarjeta blanca */
+.card{
+    background:white;
+    padding:40px 25px;
+    border-radius:30px;
+    text-align:center;
+    width:90%;
+    max-width:400px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.4);
+}
+
+.titulo-arriba{
+    font-size:20px;
+    margin-bottom:15px;
+    color:#ff1f6d;
+    font-weight:bold;
+}
+
+.pregunta{
+    font-size:22px;
+    color:#333;
+    margin-bottom:10px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    position:fixed;
+    transition:0.3s ease;
+}
+
+/* Posiciones iniciales */
+#yesBtn{
+    left:25%;
+    bottom:18%;
+    background:linear-gradient(45deg,#ff4d88,#ff1f6d);
+    color:white;
+    box-shadow:0 0 20px #ff4d88;
+}
+
+#noBtn{
+    right:25%;
+    bottom:18%;
+    background:#222;
+    color:white;
+}
+
+@media(max-width:480px){
+    .pregunta{font-size:20px;}
+    button{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="titulo-arriba">Oye Fernanda ✉️</div>
+    <div class="pregunta">¿Quieres ser mi San Valentín este 14 de febrero? 💖</div>
+</div>
+
+<button id="yesBtn">Sí 💘</button>
+<button id="noBtn">No 😢</button>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let size = 1;
+
+noBtn.addEventListener("click", () => {
+
+    const padding = 20;
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+    noBtn.style.right = "auto";
+    noBtn.style.bottom = "auto";
+
+    size += 0.2;
+    yesBtn.style.transform = "scale(" + size + ")";
+});
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div class="final">
+
+        <div class="contenedor-foto">
+            <img src="foto-principal.jpg" class="foto">
+            <div class="overlay">
+                <h1 class="latido">Sabía que dirías que sí ❤️</h1>
+                <p>
+                    Eres mi persona favorita ✨<br>
+                    Este 14 de febrero será mágico 💕
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <style>
+    body{margin:0;overflow:hidden;}
+
+    .final{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle at center,#4b0082,#000000);
+    overflow:hidden;
+}
+
+
+    .contenedor-foto{
+        position:relative;
+        width:95%;
+        max-width:420px;
+        border-radius:30px;
+        overflow:hidden;
+        box-shadow:0 30px 80px rgba(0,0,0,0.8);
+        z-index:2;
+    }
+
+    .foto{
+        width:100%;
+        height:75vh;
+        object-fit:cover;
+        filter:brightness(0.6);
+    }
+
+    .overlay{
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        padding:25px;
+        color:white;
+    }
+
+    .overlay h1{
+        font-size:28px;
+        margin-bottom:15px;
+        text-shadow:0 0 25px pink;
+    }
+
+    .overlay p{
+        font-size:18px;
+    }
+
+    /* Latido */
+    .latido{
+        animation: latir 1.2s infinite;
+    }
+
+    @keyframes latir{
+        0%{transform:scale(1);}
+        50%{transform:scale(1.08);}
+        100%{transform:scale(1);}
+    }
+
+    /* Globos grandes */
+    .globo{
+        position:absolute;
+        bottom:-80px;
+        font-size:60px;
+        animation: subir linear forwards;
+    }
+
+    /* Flores */
+    .flor{
+        position:absolute;
+        bottom:-80px;
+        font-size:50px;
+        animation: subir linear forwards;
+    }
+
+    /* Brillitos */
+    .estrella{
+        position:absolute;
+        font-size:25px;
+        animation: parpadear 2s infinite;
+        color:white;
+    }
+
+    @keyframes subir{
+        from{transform:translateY(0); opacity:1;}
+        to{transform:translateY(-120vh); opacity:0;}
+    }
+
+    @keyframes parpadear{
+        0%{opacity:0.2;}
+        50%{opacity:1;}
+        100%{opacity:0.2;}
+    }
+    </style>
+    `;
+
+    function crearGlobo(){
+        const g = document.createElement("div");
+        g.classList.add("globo");
+        g.innerHTML = ["💖","💘","💕","❤️"][Math.floor(Math.random()*4)];
+
+        const maxWidth = window.innerWidth - 60;
+        g.style.left = Math.random() * maxWidth + "px";
+
+        g.style.animationDuration = (Math.random()*3+5)+"s";
+        document.querySelector(".final").appendChild(g);
+        setTimeout(()=>g.remove(),8000);
+    }
+
+
+    function crearFlor(){
+        const f = document.createElement("div");
+        f.classList.add("flor");
+        f.innerHTML = ["🌹","💐","🌸","🌺"][Math.floor(Math.random()*4)];
+
+        const maxWidth = window.innerWidth - 60;
+        f.style.left = Math.random() * maxWidth + "px";
+
+        f.style.animationDuration = (Math.random()*3+6)+"s";
+        document.querySelector(".final").appendChild(f);
+        setTimeout(()=>f.remove(),9000);
+    }
+
+
+    function crearEstrella(){
+        const e = document.createElement("div");
+        e.classList.add("estrella");
+        e.innerHTML = "✨";
+
+        e.style.left = Math.random()*window.innerWidth + "px";
+        e.style.top = Math.random()*window.innerHeight + "px";
+
+        document.querySelector(".final").appendChild(e);
+        setTimeout(()=>e.remove(),4000);
+    }
+
+
+    setInterval(crearGlobo,300);
+    setInterval(crearFlor,600);
+    setInterval(crearEstrella,500);
+});
+
+</script>
+
+</body>
+</html>
